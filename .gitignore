@@ -30,8 +30,16 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
-.env*
+# env files — never commit secrets
+.env.local
+.env.production
+.env.development.local
+
+# Allow the example template to be committed
+!.env.example
+
+# Token store and activity log — contains OAuth tokens, never commit
+.data/
 
 # vercel
 .vercel
@@ -39,3 +47,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Vertex-on-Edge
+.terraform/
+.terraform.*
+terraform.tfstate
+terraform.tfstate.backup
+node_modules/
